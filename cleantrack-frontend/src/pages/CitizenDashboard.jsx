@@ -4,6 +4,7 @@ import { Power } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import api from "../services/api";
+import EcoCharacter from "../components/EcoCharacter";
 // import NotificationBell from "../components/NotificationBell";
 import {
   PlusCircle,
@@ -101,7 +102,7 @@ function CitizenDashboard() {
   ];
 
   return (
-    <div className="dashboard-page">
+    <div className="dashboard-page eco-citizen-dashboard">
 
       {/* Navbar */}
       <nav className="navbar bg-white shadow-sm px-4">
@@ -143,6 +144,7 @@ function CitizenDashboard() {
             Share a concern
           </Link>
 
+          <EcoCharacter variant="citizen" />
         </div>
 
         {/* Report Statistics */}

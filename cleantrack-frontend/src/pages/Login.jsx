@@ -49,6 +49,7 @@ function Login() {
       switchText="New to CleanTrack?"
       switchLabel="Create account"
       switchTo="/register"
+      illustration="bag"
     >
       {error && (
         <div className="alert alert-danger" role="alert">

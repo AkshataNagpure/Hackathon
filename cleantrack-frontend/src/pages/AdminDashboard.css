@@ -372,27 +372,6 @@
   letter-spacing: -0.4px;
 }
 
-.eco-theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 13px;
-  border: 1px solid var(--eco-border);
-  border-radius: 11px;
-  color: var(--eco-text);
-  background: var(--eco-surface);
-  box-shadow: 0 4px 12px rgba(37, 66, 45, 0.04);
-  font-size: 11px;
-  font-weight: 700;
-  transition: all 180ms ease;
-}
-
-.eco-theme-toggle:hover {
-  border-color: var(--eco-green);
-  color: var(--eco-green);
-  transform: translateY(-2px);
-}
-
 .eco-message {
   min-height: 100px;
   display: flex;
@@ -1140,11 +1119,6 @@
 
   .eco-section-heading h2 {
     font-size: 22px;
-  }
-
-  .eco-theme-toggle {
-    padding: 8px 10px;
-    font-size: 10px;
   }
 
   .eco-stats-grid {

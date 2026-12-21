@@ -997,6 +997,28 @@ textarea.form-control {
   gap: 20px;
 }
 
+.eco-home-theme-toggle {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid #dce5d8;
+  border-radius: 10px;
+  color: var(--site-green);
+  background: rgba(255, 255, 255, 0.62);
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.eco-home-theme-toggle:hover {
+  border-color: #9fbd9e;
+  background: #edf4e9;
+  transform: translateY(-1px);
+}
+
 .eco-home-login {
   color: #344a39;
   font-size: 12px;
@@ -1796,6 +1818,16 @@ textarea.form-control {
     gap: 12px;
   }
 
+  .eco-home-theme-toggle {
+    width: 35px;
+    min-height: 35px;
+    padding: 0;
+  }
+
+  .eco-home-theme-toggle span {
+    display: none;
+  }
+
   .eco-home-signup {
     padding: 10px 12px;
     font-size: 9px;
@@ -1888,6 +1920,10 @@ textarea.form-control {
 }
 
 @media (max-width: 400px) {
+  .eco-home-nav-actions {
+    gap: 8px;
+  }
+
   .eco-home-signup {
     gap: 5px;
     padding: 9px;
@@ -1899,6 +1935,36 @@ textarea.form-control {
 
   .eco-auth-footer {
     font-size: 9px;
+  }
+}
+
+@media (max-width: 360px) {
+  .eco-home-nav {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .eco-home-nav .eco-workspace-brand {
+    gap: 6px;
+    font-size: 15px;
+  }
+
+  .eco-home-nav-actions {
+    gap: 6px;
+  }
+
+  .eco-home-login {
+    display: none;
+  }
+
+  .eco-home-theme-toggle {
+    width: 32px;
+    min-height: 32px;
+  }
+
+  .eco-home-signup {
+    padding: 8px;
+    font-size: 8px;
   }
 }
 

@@ -5,15 +5,21 @@ import {
   ClipboardList,
   Leaf,
   MapPin,
+  Moon,
   Recycle,
   ShieldCheck,
   Sparkles,
+  Sun,
   Truck,
   Users,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import EcoCharacter from "../components/EcoCharacter";
+import useTheme from "../context/useTheme";
 
 function Home() {
+  const { theme, toggleTheme } = useTheme();
+
   return (
     <div className="eco-home">
       <header className="eco-home-nav">
@@ -26,6 +32,16 @@ function Home() {
           <a href="#our-impact">Our impact</a>
         </nav>
         <div className="eco-home-nav-actions">
+          <button
+            type="button"
+            className="eco-home-theme-toggle"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "sunlit" ? "forest" : "sunlit"} theme`}
+            aria-pressed={theme === "forest"}
+          >
+            {theme === "sunlit" ? <Moon size={16} /> : <Sun size={16} />}
+            <span>{theme === "sunlit" ? "Forest mode" : "Sunlit mode"}</span>
+          </button>
           <Link className="eco-home-login" to="/login">Log in</Link>
           <Link className="eco-home-signup" to="/register">Join the community <ArrowRight size={15} /></Link>
         </div>
@@ -62,6 +78,7 @@ function Home() {
             <div className="eco-home-art-badge"><Recycle size={16} /><span>Little by little,<br /><strong>we grow greener.</strong></span></div>
             <span className="eco-home-art-spark spark-a"><Sparkles size={16} /></span>
             <span className="eco-home-art-spark spark-b"><Sparkles size={12} /></span>
+            <EcoCharacter variant="throw" />
           </div>
           <a href="#how-it-works" className="eco-home-scroll" aria-label="Scroll to how it works"><span /></a>
         </section>

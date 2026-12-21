@@ -1,0 +1,182 @@
+.eco-motion-atmosphere {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.eco-motion-icon {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  color: #43845b;
+  opacity: 0.13;
+  animation: eco-drift 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.eco-motion-icon svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.5;
+}
+
+.eco-motion-leaf {
+  top: 24%;
+  right: 6%;
+  animation-delay: -1.5s;
+}
+
+.eco-motion-recycle {
+  top: 51%;
+  left: 4%;
+  animation: eco-slow-rotate 32s linear infinite;
+}
+
+.eco-motion-bin {
+  right: 8%;
+  bottom: 23%;
+  animation-delay: -4s;
+}
+
+.eco-motion-truck {
+  bottom: 10%;
+  left: 8%;
+  animation: eco-truck-glide 10s ease-in-out infinite;
+}
+
+.eco-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  animation: none;
+  transition:
+    opacity 560ms cubic-bezier(0.2, 0.65, 0.3, 1),
+    transform 560ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.eco-reveal.eco-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.eco-home-step-card,
+.eco-stat-card,
+.eco-resolution-card,
+.eco-community-card,
+.eco-reports-panel,
+.eco-actions-panel,
+.card,
+.stat-card {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.eco-home-step-card:hover,
+.eco-stat-card:hover,
+.eco-resolution-card:hover,
+.eco-community-card:hover,
+.eco-reports-panel:hover,
+.eco-actions-panel:hover,
+.card:hover,
+.stat-card:hover {
+  transform: translateY(-3px);
+}
+
+button:not(:disabled),
+.btn:not(:disabled),
+[role="button"],
+.eco-home-primary,
+.eco-home-secondary,
+.eco-home-login,
+.eco-home-signup,
+.eco-text-link {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease,
+    background-color 180ms ease;
+}
+
+button:not(:disabled):active,
+.btn:not(:disabled):active,
+[role="button"]:active {
+  transform: scale(0.98);
+}
+
+button:focus-visible,
+a:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid rgba(67, 132, 91, 0.42);
+  outline-offset: 3px;
+}
+
+@keyframes eco-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+
+  50% {
+    transform: translate3d(0, -11px, 0) rotate(4deg);
+  }
+}
+
+@keyframes eco-slow-rotate {
+  from {
+    transform: rotate(0);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eco-truck-glide {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(12px, -3px, 0);
+  }
+}
+
+@media (max-width: 640px) {
+  .eco-motion-icon {
+    opacity: 0.08;
+  }
+
+  .eco-motion-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .eco-motion-recycle,
+  .eco-motion-bin {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .eco-motion-atmosphere {
+    display: none;
+  }
+
+  .eco-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

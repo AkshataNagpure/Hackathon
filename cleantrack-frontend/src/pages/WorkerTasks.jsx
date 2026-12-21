@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import api from "../services/api";
+import EcoCharacter from "../components/EcoCharacter";
 
 function WorkerTasks() {
   const { user, logout } = useAuth();
@@ -158,7 +159,7 @@ function WorkerTasks() {
   ).length;
 
   return (
-    <div className="dashboard-page">
+    <div className="dashboard-page eco-worker-dashboard">
 
       {/* Navbar */}
       <nav className="navbar bg-white shadow-sm px-4">
@@ -190,6 +191,8 @@ function WorkerTasks() {
         <p className="text-muted">
           Here are the neighborhood tasks entrusted to your care.
         </p>
+
+        <EcoCharacter variant="worker" className="eco-worker-illustration" />
 
         {/* Dashboard Statistics */}
         <div className="row g-3 my-3">

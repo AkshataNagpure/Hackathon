@@ -1,5 +1,6 @@
 import { ArrowRight, Leaf } from "lucide-react";
 import { Link } from "react-router-dom";
+import EcoCharacter from "./EcoCharacter";
 
 function AuthLayout({
   children,
@@ -9,6 +10,7 @@ function AuthLayout({
   switchText,
   switchLabel,
   switchTo,
+  illustration = "citizen",
 }) {
   return (
     <div className="eco-auth-page">
@@ -38,6 +40,7 @@ function AuthLayout({
           <div className="eco-auth-decoration auth-decoration-one" />
           <div className="eco-auth-decoration auth-decoration-two" />
           <Leaf className="eco-auth-leaf" size={140} strokeWidth={0.8} />
+          <EcoCharacter variant={illustration} />
         </section>
 
         <section className="eco-auth-card">

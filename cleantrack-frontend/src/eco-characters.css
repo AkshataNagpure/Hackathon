@@ -1,0 +1,357 @@
+.eco-character {
+  width: 190px;
+  height: 160px;
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  color: #43845b;
+  pointer-events: none;
+  animation: eco-character-arrive 850ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+
+.eco-character__scene {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 9px 10px rgba(27, 62, 39, 0.12));
+}
+
+.eco-character__ground {
+  fill: #315d3e;
+  opacity: 0.13;
+}
+
+.eco-character__person {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: eco-person-bob 4s ease-in-out infinite;
+}
+
+.eco-character__bin {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: eco-bin-pop 700ms cubic-bezier(0.2, 0.8, 0.25, 1.15) both,
+    eco-bin-bob 4.5s ease-in-out 700ms infinite;
+}
+
+.eco-character__vest,
+.eco-character__helmet,
+.eco-character__truck {
+  display: none;
+}
+
+.eco-character--worker .eco-character__vest,
+.eco-character--worker .eco-character__helmet,
+.eco-character--worker .eco-character__truck {
+  display: block;
+}
+
+.eco-character--worker .eco-character__person > path:nth-child(3) {
+  fill: #347d58;
+}
+
+.eco-character--admin .eco-character__person > path:nth-child(3) {
+  fill: #648e6c;
+}
+
+.eco-character--throw .eco-character__arm--front,
+.eco-character--worker .eco-character__arm--front,
+.eco-character--admin .eco-character__arm--front {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: eco-throw-reach 3.2s ease-in-out 1s infinite;
+}
+
+.eco-character__bag {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eco-bag-toss 3.2s ease-in-out 1s infinite;
+}
+
+.eco-character__bag--held {
+  transform: translate(-102px, 26px) rotate(-8deg);
+  animation: eco-held-bag-sway 4s ease-in-out infinite;
+}
+
+.eco-character__leaf,
+.eco-character__recycle,
+.eco-character__sprout {
+  position: absolute;
+  z-index: 2;
+  filter: drop-shadow(0 3px 4px rgba(30, 76, 43, 0.13));
+}
+
+.eco-character__leaf {
+  top: 26%;
+  left: 3%;
+  color: #86ad67;
+  animation: eco-character-leaf 4.5s ease-in-out infinite;
+}
+
+.eco-character__recycle {
+  top: 4%;
+  right: 6%;
+  color: #4a9665;
+  animation: eco-character-spin 24s linear infinite;
+}
+
+.eco-character__sprout {
+  top: 39%;
+  right: 20%;
+  color: #94bb6e;
+  animation: eco-character-leaf 3s ease-in-out infinite;
+}
+
+.eco-character__truck {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eco-mini-truck 4.8s ease-in-out infinite;
+}
+
+@keyframes eco-character-arrive {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 15px, 0) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes eco-person-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  50% {
+    transform: translateY(-3px) rotate(-1deg);
+  }
+}
+
+@keyframes eco-bin-pop {
+  from {
+    opacity: 0;
+    transform: translateY(13px) scale(0.84);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes eco-bin-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes eco-throw-reach {
+  0%,
+  46%,
+  100% {
+    transform: rotate(0);
+  }
+
+  22%,
+  32% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes eco-bag-toss {
+  0%,
+  17%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+
+  28% {
+    transform: translate(12px, -15px) rotate(12deg);
+  }
+
+  44% {
+    transform: translate(29px, 6px) rotate(24deg);
+  }
+
+  51% {
+    transform: translate(29px, 6px) rotate(24deg) scale(0.8);
+  }
+}
+
+@keyframes eco-held-bag-sway {
+  0%,
+  100% {
+    transform: translate(-102px, 26px) rotate(-8deg);
+  }
+
+  50% {
+    transform: translate(-102px, 23px) rotate(-3deg);
+  }
+}
+
+@keyframes eco-character-leaf {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+
+  50% {
+    transform: translateY(-7px) rotate(10deg);
+  }
+}
+
+@keyframes eco-character-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eco-mini-truck {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(7px);
+  }
+}
+
+.eco-home-illustration .eco-character {
+  width: 225px;
+  height: 178px;
+  position: absolute;
+  z-index: 6;
+  right: 19px;
+  bottom: 4px;
+}
+
+.eco-auth-story > .eco-character {
+  width: 205px;
+  height: 166px;
+  position: absolute;
+  z-index: 1;
+  right: 1px;
+  bottom: 0;
+  opacity: 0.92;
+}
+
+.eco-auth-story-kicker,
+.eco-auth-story h2,
+.eco-auth-story > p,
+.eco-auth-story-note {
+  position: relative;
+  z-index: 2;
+}
+
+.eco-citizen-welcome > .eco-character {
+  width: 175px;
+  height: 143px;
+  position: absolute;
+  z-index: 1;
+  right: 10px;
+  bottom: 0;
+  opacity: 0.87;
+}
+
+.eco-citizen-welcome > .eco-welcome-kicker,
+.eco-citizen-welcome > h2,
+.eco-citizen-welcome > p,
+.eco-citizen-welcome > .eco-citizen-cta {
+  position: relative;
+  z-index: 2;
+}
+
+.eco-citizen-welcome > p {
+  max-width: min(680px, calc(100% - 165px));
+}
+
+.eco-worker-dashboard > .container {
+  position: relative;
+}
+
+.eco-worker-dashboard .eco-worker-illustration {
+  width: 190px;
+  height: 155px;
+  position: absolute;
+  top: 12px;
+  right: 28px;
+}
+
+.eco-garden-art > .eco-character {
+  width: 170px;
+  height: 138px;
+  position: absolute;
+  z-index: 2;
+  right: 2px;
+  bottom: 58px;
+}
+
+@media (max-width: 900px) {
+  .eco-auth-story > .eco-character {
+    width: 165px;
+    height: 134px;
+    right: -9px;
+    opacity: 0.48;
+  }
+
+  .eco-worker-dashboard .eco-worker-illustration {
+    width: 145px;
+    height: 120px;
+    right: 12px;
+    opacity: 0.74;
+  }
+}
+
+@media (max-width: 680px) {
+  .eco-home-illustration .eco-character {
+    width: 177px;
+    height: 140px;
+    right: 0;
+    bottom: 0;
+  }
+
+  .eco-auth-story > .eco-character {
+    width: 108px;
+    height: 88px;
+    right: -13px;
+    bottom: -7px;
+    opacity: 0.32;
+  }
+
+  .eco-citizen-welcome > .eco-character,
+  .eco-worker-dashboard .eco-worker-illustration {
+    display: none;
+  }
+
+  .eco-citizen-welcome > p {
+    max-width: 100%;
+  }
+
+  .eco-garden-art > .eco-character {
+    width: 120px;
+    height: 98px;
+    right: 0;
+    bottom: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-character,
+  .eco-character *,
+  .eco-character::before,
+  .eco-character::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

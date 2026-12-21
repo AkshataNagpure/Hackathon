@@ -16,10 +16,13 @@ import WorkerTasks from "./pages/WorkerTasks";
 import Home from "./pages/Home";
 
 import ProtectedRoute from "./components/ProtectedRoute";
+import EcoMotionLayer from "./components/EcoMotionLayer";
 
 function App() {
   return (
-    <Routes>
+    <>
+      <EcoMotionLayer />
+      <Routes>
 
       {/* Public Pages */}
       <Route path="/" element={<Home />} />
@@ -53,7 +56,8 @@ function App() {
 
       <Route path="*" element={<Navigate to="/" replace />} />
 
-    </Routes>
+      </Routes>
+    </>
   );
 }
 

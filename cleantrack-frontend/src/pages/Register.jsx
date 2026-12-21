@@ -69,6 +69,7 @@ function Register() {
       switchText="Already a member?"
       switchLabel="Log in"
       switchTo="/login"
+      illustration="register"
     >
       {error && (
         <div className="alert alert-danger" role="alert">

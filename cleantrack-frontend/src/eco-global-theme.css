@@ -1,0 +1,403 @@
+html[data-eco-theme="forest"] {
+  color-scheme: dark;
+  --site-bg: #101a14;
+  --site-surface: #18251c;
+  --site-surface-soft: #1d2b21;
+  --site-text: #e7ede2;
+  --site-muted: #a0ae9e;
+  --site-border: rgba(209, 226, 198, 0.14);
+  --site-green: #a7d68a;
+  --site-deep: #d3e6c1;
+  --site-shadow: 0 14px 38px rgba(0, 0, 0, 0.2);
+}
+
+html[data-eco-theme="forest"],
+html[data-eco-theme="forest"] body {
+  color: var(--site-text);
+  background-color: var(--site-bg);
+}
+
+html[data-eco-theme="forest"] body,
+html[data-eco-theme="forest"] .eco-home,
+html[data-eco-theme="forest"] .eco-workspace,
+html[data-eco-theme="forest"] .dashboard-page,
+html[data-eco-theme="forest"] .eco-auth-page {
+  color: var(--site-text);
+  background:
+    radial-gradient(ellipse at 4% 18%, rgba(80, 119, 72, 0.11), transparent 32%),
+    var(--site-bg);
+}
+
+html[data-eco-theme="forest"] .eco-home-nav,
+html[data-eco-theme="forest"] .eco-public-nav,
+html[data-eco-theme="forest"] .eco-workspace-nav,
+html[data-eco-theme="forest"] .navbar {
+  color: var(--site-text);
+  border-color: var(--site-border);
+  background: rgba(20, 33, 24, 0.94) !important;
+}
+
+html[data-eco-theme="forest"] .eco-home-nav a,
+html[data-eco-theme="forest"] .eco-home-login,
+html[data-eco-theme="forest"] .eco-home-links a,
+html[data-eco-theme="forest"] .eco-workspace-brand,
+html[data-eco-theme="forest"] .navbar-brand,
+html[data-eco-theme="forest"] .eco-auth-switch,
+html[data-eco-theme="forest"] .eco-auth-footer,
+html[data-eco-theme="forest"] .eco-home-footer > span,
+html[data-eco-theme="forest"] .eco-home-footer > div {
+  color: var(--site-muted) !important;
+}
+
+html[data-eco-theme="forest"] .eco-home-hero {
+  background:
+    radial-gradient(ellipse at 77% 40%, rgba(120, 157, 90, 0.12), transparent 31%),
+    linear-gradient(100deg, #121e16, #17261b);
+}
+
+html[data-eco-theme="forest"] .eco-home-hero h1,
+html[data-eco-theme="forest"] .eco-home-impact h2,
+html[data-eco-theme="forest"] .eco-home-section-heading h2,
+html[data-eco-theme="forest"] .eco-home-step-card h3 {
+  color: var(--site-text);
+}
+
+html[data-eco-theme="forest"] .eco-home-hero h1 em,
+html[data-eco-theme="forest"] .eco-home-impact-mark,
+html[data-eco-theme="forest"] .eco-home-section-kicker {
+  color: var(--site-green);
+}
+
+html[data-eco-theme="forest"] .eco-home-hero-copy > p,
+html[data-eco-theme="forest"] .eco-home-trust,
+html[data-eco-theme="forest"] .eco-home-impact > p,
+html[data-eco-theme="forest"] .eco-home-section-heading > p,
+html[data-eco-theme="forest"] .eco-home-step-card p {
+  color: var(--site-muted);
+}
+
+html[data-eco-theme="forest"] .eco-home-impact {
+  border-color: var(--site-border);
+}
+
+html[data-eco-theme="forest"] .eco-home-impact-mark svg,
+html[data-eco-theme="forest"] .eco-home-secondary > span {
+  border-color: var(--site-border);
+  background: var(--site-surface-soft);
+}
+
+html[data-eco-theme="forest"] .eco-home-secondary {
+  color: var(--site-text);
+}
+
+html[data-eco-theme="forest"] .eco-home-theme-toggle {
+  color: var(--site-green);
+  border-color: var(--site-border);
+  background: var(--site-surface);
+}
+
+html[data-eco-theme="forest"] .eco-home-theme-toggle:hover {
+  background: var(--site-surface-soft);
+}
+
+html[data-eco-theme="forest"] .btn-success,
+html[data-eco-theme="forest"] .auth-btn,
+html[data-eco-theme="forest"] .eco-home-signup,
+html[data-eco-theme="forest"] .eco-home-hero .eco-home-primary {
+  color: #f7f9f1 !important;
+  border-color: #3d754d !important;
+  background: #3d754d !important;
+}
+
+html[data-eco-theme="forest"] .btn-success:hover,
+html[data-eco-theme="forest"] .auth-btn:hover,
+html[data-eco-theme="forest"] .eco-home-signup:hover,
+html[data-eco-theme="forest"] .eco-home-hero .eco-home-primary:hover {
+  background: #4a895a !important;
+}
+
+html[data-eco-theme="forest"] .eco-home-step-card,
+html[data-eco-theme="forest"] .card,
+html[data-eco-theme="forest"] .eco-empty-panel {
+  color: var(--site-text);
+  border-color: var(--site-border) !important;
+  background: var(--site-surface) !important;
+  box-shadow: var(--site-shadow);
+}
+
+html[data-eco-theme="forest"] .card h5,
+html[data-eco-theme="forest"] .card h4,
+html[data-eco-theme="forest"] .card h3,
+html[data-eco-theme="forest"] .card p,
+html[data-eco-theme="forest"] .eco-empty-panel h5 {
+  color: var(--site-text);
+}
+
+html[data-eco-theme="forest"] .card p,
+html[data-eco-theme="forest"] .eco-empty-panel p,
+html[data-eco-theme="forest"] .eco-workspace-footer {
+  color: var(--site-muted);
+}
+
+html[data-eco-theme="forest"] .eco-home-step-card:hover,
+html[data-eco-theme="forest"] .card:hover {
+  border-color: rgba(167, 214, 138, 0.34) !important;
+}
+
+html[data-eco-theme="forest"] .eco-home-step-number {
+  color: #91a18e;
+}
+
+html[data-eco-theme="forest"] .eco-image-placeholder,
+html[data-eco-theme="forest"] .bg-light {
+  color: var(--site-muted) !important;
+  border-color: var(--site-border);
+  background: var(--site-surface-soft) !important;
+}
+
+html[data-eco-theme="forest"] .eco-empty-panel > span,
+html[data-eco-theme="forest"] .eco-mini-icon,
+html[data-eco-theme="forest"] .eco-home-step-icon {
+  color: var(--site-green);
+  background: rgba(139, 183, 116, 0.15);
+}
+
+html[data-eco-theme="forest"] .eco-page-kicker,
+html[data-eco-theme="forest"] .eco-workspace-status,
+html[data-eco-theme="forest"] .eco-dashboard-section-title h4,
+html[data-eco-theme="forest"] .eco-role-heading {
+  color: var(--site-green);
+}
+
+html[data-eco-theme="forest"] .table {
+  --bs-table-color: var(--site-text);
+  --bs-table-border-color: var(--site-border);
+  --bs-table-hover-bg: rgba(167, 214, 138, 0.08);
+  --bs-table-hover-color: var(--site-text);
+  color: var(--site-text) !important;
+}
+
+html[data-eco-theme="forest"] .table th {
+  color: #c4d6ba !important;
+  border-color: var(--site-border) !important;
+  background: var(--site-surface-soft) !important;
+}
+
+html[data-eco-theme="forest"] .table td {
+  color: var(--site-muted) !important;
+  border-color: var(--site-border) !important;
+  background: transparent !important;
+}
+
+html[data-eco-theme="forest"] .table-hover tbody tr:hover td {
+  color: var(--site-text) !important;
+  background: rgba(167, 214, 138, 0.08) !important;
+}
+
+html[data-eco-theme="forest"] .form-control,
+html[data-eco-theme="forest"] .form-select {
+  color: var(--site-text) !important;
+  border-color: var(--site-border) !important;
+  background-color: #142018 !important;
+}
+
+html[data-eco-theme="forest"] .form-control::placeholder {
+  color: #809280 !important;
+}
+
+html[data-eco-theme="forest"] .form-control:focus,
+html[data-eco-theme="forest"] .form-select:focus {
+  color: var(--site-text) !important;
+  border-color: #7da66b !important;
+  background-color: #19271d !important;
+  box-shadow: 0 0 0 3px rgba(167, 214, 138, 0.13) !important;
+}
+
+html[data-eco-theme="forest"] .form-select option {
+  color: var(--site-text);
+  background: var(--site-surface);
+}
+
+html[data-eco-theme="forest"] .form-label,
+html[data-eco-theme="forest"] .text-muted {
+  color: var(--site-muted) !important;
+}
+
+html[data-eco-theme="forest"] .alert-info,
+html[data-eco-theme="forest"] .alert-success {
+  color: #c5dfc4;
+  border-color: rgba(139, 183, 116, 0.2);
+  background: rgba(75, 121, 76, 0.16);
+}
+
+html[data-eco-theme="forest"] .alert-danger {
+  color: #f0b5aa;
+  border-color: rgba(200, 104, 87, 0.25);
+  background: rgba(105, 47, 42, 0.2);
+}
+
+html[data-eco-theme="forest"] .eco-home-footer {
+  border-top: 1px solid var(--site-border);
+  background: var(--site-surface);
+}
+
+html[data-eco-theme="forest"] .eco-auth-layout {
+  border-color: var(--site-border);
+}
+
+html[data-eco-theme="forest"] .notification-bell {
+  color: var(--site-green);
+  border-color: var(--site-border);
+  background: var(--site-surface);
+}
+
+html[data-eco-theme="forest"] .notification-bell:hover {
+  color: var(--site-text);
+  border-color: var(--site-green);
+  background: var(--site-surface-soft);
+}
+
+html[data-eco-theme="forest"] .notification-dropdown {
+  color: var(--site-text);
+  border-color: var(--site-border);
+  background: var(--site-surface);
+}
+
+html[data-eco-theme="forest"] .notification-header,
+html[data-eco-theme="forest"] .notification-footer,
+html[data-eco-theme="forest"] .notification-item {
+  border-color: var(--site-border);
+}
+
+html[data-eco-theme="forest"] .notification-header-actions button:hover {
+  color: var(--site-green);
+  background: var(--site-surface-soft);
+}
+
+html[data-eco-theme="forest"] .notification-header-actions button {
+  color: var(--site-muted);
+}
+
+html[data-eco-theme="forest"] .notification-header h6,
+html[data-eco-theme="forest"] .notification-content strong,
+html[data-eco-theme="forest"] .notification-empty p {
+  color: var(--site-text);
+}
+
+html[data-eco-theme="forest"] .notification-header small,
+html[data-eco-theme="forest"] .notification-content p,
+html[data-eco-theme="forest"] .notification-content small,
+html[data-eco-theme="forest"] .notification-empty,
+html[data-eco-theme="forest"] .notification-footer {
+  color: var(--site-muted);
+}
+
+html[data-eco-theme="forest"] .notification-item:hover,
+html[data-eco-theme="forest"] .notification-item.unread {
+  background: rgba(167, 214, 138, 0.1);
+}
+
+html[data-eco-theme="forest"] .notification-icon {
+  color: var(--site-green);
+  background: rgba(167, 214, 138, 0.14);
+}
+
+html[data-eco-theme="forest"] .unread-dot {
+  background: var(--site-green);
+}
+
+html[data-eco-theme="sunlit"] .notification-bell {
+  color: var(--site-green);
+  border-color: var(--site-border);
+  background: var(--site-surface);
+}
+
+html[data-eco-theme="sunlit"] .notification-dropdown {
+  color: var(--site-text);
+  border-color: var(--site-border);
+  background: var(--site-surface);
+  box-shadow: var(--site-shadow);
+}
+
+html[data-eco-theme="sunlit"] .notification-header,
+html[data-eco-theme="sunlit"] .notification-footer,
+html[data-eco-theme="sunlit"] .notification-item {
+  border-color: var(--site-border);
+}
+
+html[data-eco-theme="sunlit"] .notification-header-actions button:hover {
+  color: var(--site-green);
+  background: var(--site-surface-soft);
+}
+
+html[data-eco-theme="sunlit"] .notification-header-actions button {
+  color: var(--site-muted);
+}
+
+html[data-eco-theme="sunlit"] .notification-header h6,
+html[data-eco-theme="sunlit"] .notification-content strong,
+html[data-eco-theme="sunlit"] .notification-empty p {
+  color: var(--site-text);
+}
+
+html[data-eco-theme="sunlit"] .notification-header small,
+html[data-eco-theme="sunlit"] .notification-content p,
+html[data-eco-theme="sunlit"] .notification-content small,
+html[data-eco-theme="sunlit"] .notification-empty,
+html[data-eco-theme="sunlit"] .notification-footer {
+  color: var(--site-muted);
+}
+
+html[data-eco-theme="sunlit"] .notification-item:hover,
+html[data-eco-theme="sunlit"] .notification-item.unread {
+  background: var(--site-surface-soft);
+}
+
+html[data-eco-theme="sunlit"] .notification-icon {
+  color: var(--site-green);
+  background: #eaf3e8;
+}
+
+html[data-eco-theme="sunlit"] .unread-dot {
+  background: var(--site-green);
+}
+
+html[data-eco-theme="forest"] .eco-workspace-footer a,
+html[data-eco-theme="forest"] .eco-auth-footer a,
+html[data-eco-theme="forest"] .eco-home-login:hover,
+html[data-eco-theme="forest"] .eco-home-links a:hover {
+  color: var(--site-green) !important;
+}
+
+html[data-eco-theme="forest"] body,
+html[data-eco-theme="forest"] .eco-home,
+html[data-eco-theme="forest"] .eco-home-nav,
+html[data-eco-theme="forest"] .eco-home-footer,
+html[data-eco-theme="forest"] .eco-workspace,
+html[data-eco-theme="forest"] .eco-workspace-nav,
+html[data-eco-theme="forest"] .navbar,
+html[data-eco-theme="forest"] .card,
+html[data-eco-theme="forest"] .eco-home-step-card,
+html[data-eco-theme="forest"] .eco-auth-layout {
+  transition:
+    color 240ms ease,
+    background-color 240ms ease,
+    border-color 240ms ease;
+}
+
+html[data-eco-theme]::-webkit-scrollbar-track {
+  background: var(--site-bg);
+}
+
+html[data-eco-theme]::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #719b66, #34744f);
+}
+
+html[data-eco-theme]::-webkit-scrollbar-thumb:hover {
+  background: #87ae70;
+}
+
+html[data-eco-theme="forest"] input[type="file"]::file-selector-button {
+  color: #f7f9f1;
+  background: #3d754d;
+}

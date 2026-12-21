@@ -7,12 +7,10 @@ import {
   Clock3,
   FileText,
   Leaf,
-  Moon,
   Power,
   Recycle,
   ShieldCheck,
   Sparkles,
-  Sun,
   Trash2,
   Truck,
   UserCog,
@@ -22,17 +20,19 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import api from "../services/api";
 import NotificationBell from "../components/NotificationBell";
+import EcoCharacter from "../components/EcoCharacter";
+import useTheme from "../context/useTheme";
 import "./AdminDashboard.css";
 
 function AdminDashboard() {
   const { user, logout } = useAuth();
+  const { theme } = useTheme();
   const [reports, setReports] = useState([]);
   const [workers, setWorkers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [deletingWorkerId, setDeletingWorkerId] = useState(null);
   const [workerDeleteError, setWorkerDeleteError] = useState("");
-  const [theme, setTheme] = useState("sunlit");
 
   useEffect(() => {
     const fetchDashboardData = async () => {
@@ -228,6 +228,7 @@ function AdminDashboard() {
             <div className="eco-art-pill">
               <Recycle size={16} /> Small actions. Living city.
             </div>
+            <EcoCharacter variant="admin" />
           </div>
         </section>
 
@@ -237,25 +238,6 @@ function AdminDashboard() {
             <h2>Community impact</h2>
           </div>
 
-          <button
-            type="button"
-            className="eco-theme-toggle"
-            onClick={() =>
-              setTheme(theme === "sunlit" ? "forest" : "sunlit")
-            }
-            aria-label={`Switch to ${
-              theme === "sunlit" ? "forest" : "sunlit"
-            } theme`}
-            aria-pressed={theme === "forest"}
-          >
-            {theme === "sunlit" ? (
-              <Moon size={16} />
-            ) : (
-              <Sun size={16} />
-            )}
-
-            {theme === "sunlit" ? "Forest mode" : "Sunlit mode"}
-          </button>
         </div>
 
         {loading && (
