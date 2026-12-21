@@ -10,7 +10,14 @@ function Login() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const [error, setError] = useState(() => {
+    if (sessionStorage.getItem("cleantrack_session_expired") !== "true") {
+      return "";
+    }
+
+    sessionStorage.removeItem("cleantrack_session_expired");
+    return "Your session expired. Please log in again.";
+  });
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {

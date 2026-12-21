@@ -56,10 +56,12 @@ function WorkerTasks() {
     } catch (err) {
       console.error("Start collection error:", err);
 
-      alert(
-        err.response?.data?.message ||
-        "Unable to start collection."
-      );
+      if (err.response?.status !== 401 || err.response?.data?.message) {
+        alert(
+          err.response?.data?.message ||
+          "Unable to start collection."
+        );
+      }
     } finally {
       setUpdatingId(null);
     }

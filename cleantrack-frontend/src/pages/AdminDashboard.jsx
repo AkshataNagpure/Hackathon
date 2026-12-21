@@ -130,11 +130,16 @@ function AdminDashboard() {
         )
       );
     } catch (err) {
-      console.error("Delete worker error:", err);
-      setWorkerDeleteError(
-        err.response?.data?.message ||
-          "Unable to delete worker. Please try again."
-      );
+      if (err.response?.status !== 401 || err.response?.data?.message) {
+        if (err.response?.status !== 401) {
+          console.error("Delete worker error:", err);
+        }
+
+        setWorkerDeleteError(
+          err.response?.data?.message ||
+            "Unable to delete worker. Please try again."
+        );
+      }
     } finally {
       setDeletingWorkerId(null);
     }

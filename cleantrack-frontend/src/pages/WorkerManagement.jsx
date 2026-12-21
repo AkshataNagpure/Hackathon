@@ -147,11 +147,16 @@ function WorkerManagement() {
         currentWorkers.filter(currentWorker => currentWorker.id !== worker.id)
       );
     } catch (err) {
-      console.error("Delete worker error:", err);
-      setDeleteError(
-        err.response?.data?.message ||
-        "Unable to delete worker. Please try again."
-      );
+      if (err.response?.status !== 401 || err.response?.data?.message) {
+        if (err.response?.status !== 401) {
+          console.error("Delete worker error:", err);
+        }
+
+        setDeleteError(
+          err.response?.data?.message ||
+            "Unable to delete worker. Please try again."
+        );
+      }
     } finally {
       setDeletingWorkerId(null);
     }
