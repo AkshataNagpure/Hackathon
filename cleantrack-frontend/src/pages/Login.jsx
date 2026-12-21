@@ -1,8 +1,8 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Leaf, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import AuthLayout from "../components/AuthLayout";
 
 function Login() {
   const navigate = useNavigate();
@@ -10,98 +10,95 @@ function Login() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleLogin = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
 
-    const success = login(email, password);
+    try {
+      setLoading(true);
 
-    if (!success) {
-      setError("Invalid email or password");
-      return;
+      const loggedInUser = await login(email, password);
+
+      if (loggedInUser.role === "ADMIN") {
+        navigate("/admin");
+      } else if (loggedInUser.role === "WORKER") {
+        navigate("/worker");
+      } else if (loggedInUser.role === "CITIZEN") {
+        navigate("/citizen");
+      } else {
+        setError("Invalid user role.");
+      }
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+        "Invalid email or password."
+      );
+    } finally {
+      setLoading(false);
     }
-
-    const role = JSON.parse(
-      localStorage.getItem("cleantrack_user")
-    ).role;
-
-    if (role === "CITIZEN") navigate("/citizen");
-    if (role === "WORKER") navigate("/worker");
-    if (role === "ADMIN") navigate("/admin");
   };
 
   return (
-    <div className="auth-page">
-      <div className="auth-card">
+    <AuthLayout
+      eyebrow="WELCOME BACK"
+      title="Welcome back."
+      subtitle="Log in to continue caring for your community."
+      switchText="New to CleanTrack?"
+      switchLabel="Create account"
+      switchTo="/register"
+    >
+      {error && (
+        <div className="alert alert-danger" role="alert">
+          {error}
+        </div>
+      )}
 
-        <div className="auth-logo">
-          <Leaf size={35} />
-          <h2>CleanTrack</h2>
+      <form onSubmit={handleSubmit}>
+        <div className="mb-3">
+          <label className="form-label" htmlFor="login-email">Email</label>
+          <input
+            id="login-email"
+            type="email"
+            className="form-control"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Enter your email"
+            autoComplete="email"
+            required
+          />
         </div>
 
-        <h3>Welcome Back!</h3>
+        <div className="mb-3">
+          <label className="form-label" htmlFor="login-password">Password</label>
+          <input
+            id="login-password"
+            type="password"
+            className="form-control"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Enter your password"
+            autoComplete="current-password"
+            required
+          />
+        </div>
 
-        <p className="auth-subtitle">
-          Login to your account.
-        </p>
+        <button
+          type="submit"
+          className="btn btn-success w-100"
+          disabled={loading}
+        >
+          {loading ? "Logging in..." : "Login"}
+        </button>
+      </form>
 
-        <form onSubmit={handleLogin}>
-
-          <div className="mb-3">
-            <label className="form-label">Email Address</label>
-
-            <input
-              type="email"
-              className="form-control"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </div>
-
-          <div className="mb-3">
-            <label className="form-label">Password</label>
-
-            <div className="password-field">
-              <input
-                type={showPassword ? "text" : "password"}
-                className="form-control"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-
-              <button
-                type="button"
-                className="password-toggle"
-                onClick={() => setShowPassword(!showPassword)}
-              >
-                {showPassword ? <EyeOff /> : <Eye />}
-              </button>
-            </div>
-          </div>
-
-          {error && (
-            <div className="alert alert-danger">
-              {error}
-            </div>
-          )}
-
-          <button className="btn auth-btn w-100">
-            Login
-          </button>
-
-        </form>
-
-        <p className="auth-footer">
-          Don't have an account?{" "}
-          <Link to="/register">Register here</Link>
-        </p>
-
-      </div>
-    </div>
+      <p className="text-center mt-3 mb-0">
+        Don't have an account?{" "}
+        <Link to="/register">Register</Link>
+      </p>
+    </AuthLayout>
   );
 }
 

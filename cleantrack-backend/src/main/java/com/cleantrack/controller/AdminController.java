@@ -55,4 +55,10 @@ public class AdminController {
     public UserResponse addWorker(@Valid @RequestBody AddWorkerRequest req) {
         return admin.addWorker(req);
     }
+
+    @DeleteMapping("/workers/{workerId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteWorker(@PathVariable Long workerId, Authentication authentication) {
+        admin.deleteWorker(workerId, auth.currentUser(authentication.getName()));
+    }
 }

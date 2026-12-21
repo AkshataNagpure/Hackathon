@@ -2,16 +2,12 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { useStoredState } from "../services/storage";
+import api from "../services/api";
+import EcoPageLayout from "../components/EcoPageLayout";
 
 function NewReport() {
   const navigate = useNavigate();
   const { user } = useAuth();
-
-  const [, setReports] = useStoredState(
-    "cleantrack_reports",
-    []
-  );
 
   const [form, setForm] = useState({
     title: "",
@@ -24,6 +20,7 @@ function NewReport() {
   });
 
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setForm({
@@ -32,6 +29,7 @@ function NewReport() {
     });
   };
 
+  // Capture GPS location
   const getLocation = () => {
     if (!navigator.geolocation) {
       setError("GPS is not supported by your browser");
@@ -40,7 +38,7 @@ function NewReport() {
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
-        setForm(prev => ({
+        setForm((prev) => ({
           ...prev,
           latitude: position.coords.latitude,
           longitude: position.coords.longitude
@@ -56,6 +54,7 @@ function NewReport() {
     );
   };
 
+  // Select garbage photograph
   const handleImage = (e) => {
     const file = e.target.files[0];
 
@@ -76,7 +75,7 @@ function NewReport() {
     const reader = new FileReader();
 
     reader.onloadend = () => {
-      setForm(prev => ({
+      setForm((prev) => ({
         ...prev,
         image: reader.result
       }));
@@ -87,8 +86,10 @@ function NewReport() {
     reader.readAsDataURL(file);
   };
 
-  const handleSubmit = (e) => {
+  // Submit complaint to Spring Boot
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
 
     if (
       !form.title.trim() ||
@@ -105,33 +106,52 @@ function NewReport() {
       return;
     }
 
-    const newReport = {
-      id: Date.now(),
-      ...form,
-      citizenId: user.id,
-      citizenName: user.name,
-      status: "PENDING",
-      workerId: null,
-      workerName: "",
-      proofImage: "",
-      createdAt: new Date().toLocaleString()
-    };
+    try {
+      setLoading(true);
 
-    setReports(prevReports => [
-      ...prevReports,
-      newReport
-    ]);
+      const complaintData = {
+        title: form.title.trim(),
+        description: form.description.trim(),
+        category: form.category,
+        address: form.address.trim(),
+        latitude: form.latitude === ""
+          ? null
+          : Number(form.latitude),
+        longitude: form.longitude === ""
+          ? null
+          : Number(form.longitude),
+        image: form.image || null
+      };
 
-    alert("Garbage report submitted successfully!");
+      await api.post("/complaints", complaintData);
 
-    navigate("/my-reports");
+      alert("Garbage report submitted successfully!");
+
+      navigate("/my-reports");
+
+    } catch (err) {
+      console.error("Complaint submission error:", err);
+
+      setError(
+        err.response?.data?.message ||
+        err.response?.data?.error ||
+        "Failed to submit complaint. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div className="container py-4">
+    <EcoPageLayout>
+      <div className="container py-4">
 
       <div className="d-flex justify-content-between mb-4 flex-wrap gap-2">
-        <h3>Report Garbage</h3>
+        <div>
+          <span className="eco-page-kicker">MAKE A DIFFERENCE</span>
+          <h3 className="mb-1">Share a community concern</h3>
+          <p className="text-muted mb-0">A few details help the right team find and care for this place.</p>
+        </div>
 
         <Link to="/citizen" className="btn btn-outline-success">
           Back to Dashboard
@@ -139,11 +159,11 @@ function NewReport() {
       </div>
 
       <div className="card border-0 shadow-sm">
-        <div className="card-body p-4">
+        <div className="card-body p-4 p-md-5">
 
           <form onSubmit={handleSubmit}>
 
-            <div className="mb-3">
+            <div className="mb-4">
               <label className="form-label">
                 Report Title *
               </label>
@@ -154,10 +174,11 @@ function NewReport() {
                 placeholder="Example: Garbage near main road"
                 value={form.title}
                 onChange={handleChange}
+                required
               />
             </div>
 
-            <div className="mb-3">
+            <div className="mb-4">
               <label className="form-label">
                 Description *
               </label>
@@ -169,10 +190,11 @@ function NewReport() {
                 placeholder="Describe the garbage problem..."
                 value={form.description}
                 onChange={handleChange}
+                required
               />
             </div>
 
-            <div className="mb-3">
+            <div className="mb-4">
               <label className="form-label">
                 Garbage Category *
               </label>
@@ -182,6 +204,7 @@ function NewReport() {
                 name="category"
                 value={form.category}
                 onChange={handleChange}
+                required
               >
                 <option value="">Select Category</option>
                 <option value="Household Waste">Household Waste</option>
@@ -193,7 +216,7 @@ function NewReport() {
               </select>
             </div>
 
-            <div className="mb-3">
+            <div className="mb-4">
               <label className="form-label">
                 Garbage Photograph
               </label>
@@ -210,11 +233,16 @@ function NewReport() {
                   src={form.image}
                   alt="Garbage preview"
                   className="report-preview mt-3"
+                  style={{
+                    maxWidth: "250px",
+                    maxHeight: "200px",
+                    objectFit: "cover"
+                  }}
                 />
               )}
             </div>
 
-            <div className="mb-3">
+            <div className="mb-4">
               <label className="form-label">
                 Address *
               </label>
@@ -226,6 +254,7 @@ function NewReport() {
                 placeholder="Enter garbage location"
                 value={form.address}
                 onChange={handleChange}
+                required
               />
             </div>
 
@@ -275,15 +304,17 @@ function NewReport() {
             <button
               type="submit"
               className="btn btn-success w-100"
+              disabled={loading}
             >
-              Submit Report
+              {loading ? "Submitting..." : "Submit Report"}
             </button>
 
           </form>
 
         </div>
       </div>
-    </div>
+      </div>
+    </EcoPageLayout>
   );
 }
 

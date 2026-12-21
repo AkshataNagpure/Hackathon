@@ -1,34 +1,51 @@
 
-import { useStoredState } from "../services/storage";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { Leaf } from "lucide-react";
+import api from "../services/api";
+import EcoPageLayout from "../components/EcoPageLayout";
 
 function AdminReports() {
-  const [reports, setReports] = useStoredState(
-    "cleantrack_reports",
-    []
-  );
+  const [reports, setReports] = useState([]);
+  const [workers, setWorkers] = useState([]);
 
-  const [users] = useStoredState(
-    "cleantrack_users",
-    []
-  );
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [assigningId, setAssigningId] = useState(null);
 
-  const workers = [
-    {
-      id: 2,
-      name: "Demo Worker",
-      email: "worker@cleantrack.demo",
-      phone: "9999999999",
-      role: "WORKER"
-    },
-    ...users.filter(
-      user =>
-        user.role?.toUpperCase() === "WORKER" &&
-        String(user.id) !== "2"
-    )
-  ];
+  // Fetch complaints and workers from backend
+  const fetchData = async () => {
+    try {
+      setLoading(true);
+      setError("");
 
-  const assignWorker = (reportId, workerId) => {
+      const [reportsResponse, workersResponse] =
+        await Promise.all([
+          api.get("/admin/complaints"),
+          api.get("/admin/workers")
+        ]);
+
+      setReports(reportsResponse.data);
+      setWorkers(workersResponse.data);
+
+    } catch (err) {
+      console.error("Admin reports error:", err);
+
+      setError(
+        err.response?.data?.message ||
+        "Unable to load complaints. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  // Assign worker through backend
+  const assignWorker = async (reportId, workerId) => {
     if (!workerId) return;
 
     const worker = workers.find(
@@ -40,38 +57,77 @@ function AdminReports() {
       return;
     }
 
-    const updatedReports = reports.map(report =>
-      String(report.id) === String(reportId)
-        ? {
-            ...report,
-            workerId: worker.id,
-            workerName: worker.name,
-            status: "ASSIGNED"
-          }
-        : report
-    );
+    try {
+      setAssigningId(reportId);
 
-    setReports(updatedReports);
+      await api.put(
+        `/admin/complaints/${reportId}/assign/${workerId}`
+      );
 
-    alert(`${worker.name} assigned successfully!`);
+      // Refresh complaints after successful assignment
+      const response = await api.get("/admin/complaints");
+      setReports(response.data);
+
+      alert(`${worker.name} assigned successfully!`);
+
+    } catch (err) {
+      console.error("Worker assignment error:", err);
+
+      alert(
+        err.response?.data?.message ||
+        "Unable to assign worker. Please try again."
+      );
+    } finally {
+      setAssigningId(null);
+    }
   };
 
+  if (loading) {
+    return (
+      <EcoPageLayout>
+        <div className="container py-5 text-center">
+          <span className="eco-loading-spinner" />
+          <h5 className="mt-3">Loading community reports...</h5>
+        </div>
+      </EcoPageLayout>
+    );
+  }
+
   return (
-    <div className="container py-4">
+    <EcoPageLayout>
+      <div className="container py-4">
 
       <div className="d-flex justify-content-between mb-4 flex-wrap gap-2">
-        <h3>Manage Garbage Reports</h3>
+        <div>
+          <span className="eco-page-kicker">COMMUNITY CARE</span>
+          <h3 className="mb-1">Manage reports</h3>
+          <p className="text-muted mb-0">Review neighborhood concerns and connect them with the right team.</p>
+        </div>
 
         <Link to="/admin" className="btn btn-outline-success">
           Dashboard
         </Link>
       </div>
 
-      {reports.length === 0 ? (
+      {error && (
+        <div className="alert alert-danger">
+          {error}
+          <button
+            className="btn btn-sm btn-outline-danger ms-3"
+            onClick={fetchData}
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
+      {!error && reports.length === 0 && (
         <div className="alert alert-info">
           No garbage complaints available.
         </div>
-      ) : (
+      )}
+
+      {!error && reports.length > 0 && (
         <div className="row g-3">
 
           {reports.slice().reverse().map(report => (
@@ -83,22 +139,25 @@ function AdminReports() {
 
                   <div className="row g-3">
 
+                    {/* Complaint Image */}
                     <div className="col-md-3">
 
                       {report.image ? (
                         <img
                           src={report.image}
-                          alt="Garbage"
+                          alt={`Report: ${report.title || "community concern"}`}
                           className="report-card-image rounded"
                         />
                       ) : (
-                        <div className="bg-light p-5 text-center">
-                          No Image
+                        <div className="eco-image-placeholder">
+                          <span><Leaf size={24} /></span>
+                          <small>Community report</small>
                         </div>
                       )}
 
                     </div>
 
+                    {/* Complaint Details */}
                     <div className="col-md-9">
 
                       <div className="d-flex justify-content-between flex-wrap gap-2">
@@ -126,26 +185,34 @@ function AdminReports() {
                         {report.address}
                       </p>
 
-                      {report.latitude && report.longitude && (
-                        <div className="mb-3">
+                      <p>
+                        <strong>Priority:</strong>{" "}
+                        {report.priority || "NORMAL"}
+                      </p>
 
-                          <p>
-                            <strong>GPS:</strong>{" "}
-                            {report.latitude}, {report.longitude}
-                          </p>
+                      {/* GPS Location */}
+                      {report.latitude != null &&
+                        report.longitude != null && (
+                          <div className="mb-3">
 
-                          <a
-                            href={`https://www.google.com/maps?q=${report.latitude},${report.longitude}`}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="btn btn-outline-primary btn-sm"
-                          >
-                            View Complaint Location
-                          </a>
+                            <p>
+                              <strong>GPS:</strong>{" "}
+                              {report.latitude}, {report.longitude}
+                            </p>
 
-                        </div>
-                      )}
+                            <a
+                              href={`https://www.google.com/maps?q=${report.latitude},${report.longitude}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="btn btn-outline-primary btn-sm"
+                            >
+                              View Complaint Location
+                            </a>
 
+                          </div>
+                        )}
+
+                      {/* Worker Assignment */}
                       <p>
                         <strong>Assigned Worker:</strong>{" "}
                         {report.workerName || "Not Assigned"}
@@ -164,8 +231,12 @@ function AdminReports() {
                             className="form-select"
                             style={{ maxWidth: "300px" }}
                             value={report.workerId ?? ""}
+                            disabled={assigningId === report.id}
                             onChange={e =>
-                              assignWorker(report.id, e.target.value)
+                              assignWorker(
+                                report.id,
+                                e.target.value
+                              )
                             }
                           >
                             <option value="">
@@ -183,6 +254,12 @@ function AdminReports() {
 
                           </select>
 
+                          {assigningId === report.id && (
+                            <small className="text-muted">
+                              Assigning worker...
+                            </small>
+                          )}
+
                           {workers.length === 0 && (
                             <p className="text-danger mt-2">
                               No workers available. Add a worker first.
@@ -192,6 +269,7 @@ function AdminReports() {
                         </div>
                       )}
 
+                      {/* Collection Proof */}
                       {report.proofImage && (
                         <div className="mt-3">
 
@@ -227,7 +305,8 @@ function AdminReports() {
         </div>
       )}
 
-    </div>
+      </div>
+    </EcoPageLayout>
   );
 }
 

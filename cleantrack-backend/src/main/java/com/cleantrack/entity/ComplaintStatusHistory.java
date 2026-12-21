@@ -45,5 +45,6 @@ public class ComplaintStatusHistory {
     public ComplaintStatus getPreviousStatus() { return previousStatus; }
     public ComplaintStatus getNewStatus() { return newStatus; }
     public User getUpdatedBy() { return updatedBy; }
+    public void setUpdatedBy(User updatedBy) { this.updatedBy = updatedBy; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }
 }

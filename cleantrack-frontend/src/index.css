@@ -729,3 +729,26 @@ hr {
   }
 
 }
+
+/* Notification stacking fix */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1500;
+  overflow: visible !important;
+}
+
+.navbar .container,
+.navbar .container-fluid,
+.navbar .navbar-collapse {
+  overflow: visible !important;
+}
+
+.notification-wrapper {
+  z-index: 2000;
+}
+
+.notification-dropdown {
+  z-index: 9999 !important;
+}

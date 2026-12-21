@@ -1,60 +1,42 @@
 
 import { createContext, useContext, useState } from "react";
+import api from "../services/api";
 
 const AuthContext = createContext();
 
-const demoUsers = [
-  {
-    id: 1,
-    name: "Demo Citizen",
-    email: "citizen@cleantrack.demo",
-    password: "password",
-    role: "CITIZEN"
-  },
-  {
-    id: 2,
-    name: "Demo Worker",
-    email: "worker@cleantrack.demo",
-    password: "password",
-    role: "WORKER"
-  },
-  {
-    id: 3,
-    name: "Demo Admin",
-    email: "admin@cleantrack.demo",
-    password: "password",
-    role: "ADMIN"
-  }
-];
-
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
-    return JSON.parse(localStorage.getItem("cleantrack_user"));
+    const savedUser = localStorage.getItem("cleantrack_user");
+    return savedUser ? JSON.parse(savedUser) : null;
   });
 
-  const login = (email, password) => {
-    const registeredUsers = JSON.parse(
-      localStorage.getItem("cleantrack_users") || "[]"
+  // Register user through Spring Boot
+  const register = async (userData) => {
+    const response = await api.post("/auth/register", userData);
+
+    const { token, user: registeredUser } = response.data;
+
+    localStorage.setItem("cleantrack_token", token);
+    localStorage.setItem(
+      "cleantrack_user",
+      JSON.stringify(registeredUser)
     );
 
-    const allUsers = [...demoUsers, ...registeredUsers];
+    setUser(registeredUser);
 
-    const foundUser = allUsers.find(
-      u => u.email.toLowerCase() === email.toLowerCase()
-        && u.password === password
-    );
+    return registeredUser;
+  };
 
-    if (!foundUser) {
-      return false;
-    }
+  // Login through Spring Boot
+  const login = async (email, password) => {
+    const response = await api.post("/auth/login", {
+      email,
+      password
+    });
 
-    const loggedInUser = {
-      id: foundUser.id,
-      name: foundUser.name,
-      email: foundUser.email,
-      role: foundUser.role
-    };
+    const { token, user: loggedInUser } = response.data;
 
+    localStorage.setItem("cleantrack_token", token);
     localStorage.setItem(
       "cleantrack_user",
       JSON.stringify(loggedInUser)
@@ -62,16 +44,17 @@ export function AuthProvider({ children }) {
 
     setUser(loggedInUser);
 
-    return true;
+    return loggedInUser;
   };
 
   const logout = () => {
+    localStorage.removeItem("cleantrack_token");
     localStorage.removeItem("cleantrack_user");
     setUser(null);
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider value={{ user, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );

@@ -1,13 +1,12 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { useStoredState } from "../services/storage";
+import { Trash2, Users } from "lucide-react";
+import api from "../services/api";
+import EcoPageLayout from "../components/EcoPageLayout";
 
 function WorkerManagement() {
-  const [users, setUsers] = useStoredState(
-    "cleantrack_users",
-    []
-  );
+  const [workers, setWorkers] = useState([]);
 
   const [form, setForm] = useState({
     name: "",
@@ -17,22 +16,38 @@ function WorkerManagement() {
   });
 
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [adding, setAdding] = useState(false);
+  const [deletingWorkerId, setDeletingWorkerId] = useState(null);
+  const [deleteError, setDeleteError] = useState("");
 
-  const workers = [
-    {
-      id: 2,
-      name: "Demo Worker",
-      email: "worker@cleantrack.demo",
-      phone: "9999999999",
-      role: "WORKER"
-    },
-    ...users.filter(
-      user =>
-        user.role?.toUpperCase() === "WORKER" &&
-        String(user.id) !== "2"
-    )
-  ];
+  // Fetch registered workers from backend
+  const fetchWorkers = async () => {
+    try {
+      setLoading(true);
+      setError("");
 
+      const response = await api.get("/admin/workers");
+
+      setWorkers(response.data);
+
+    } catch (err) {
+      console.error("Fetch workers error:", err);
+
+      setError(
+        err.response?.data?.message ||
+        "Unable to load workers."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchWorkers();
+  }, []);
+
+  // Handle input changes
   const handleChange = (e) => {
     setForm({
       ...form,
@@ -40,8 +55,11 @@ function WorkerManagement() {
     });
   };
 
-  const addWorker = (e) => {
+  // Add worker through Spring Boot
+  const addWorker = async (e) => {
     e.preventDefault();
+
+    setError("");
 
     if (
       !form.name.trim() ||
@@ -54,13 +72,14 @@ function WorkerManagement() {
     }
 
     const email = form.email.trim().toLowerCase();
+    const phone = form.phone.trim();
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setError("Enter a valid email");
       return;
     }
 
-    if (!/^\d{10}$/.test(form.phone.trim())) {
+    if (!/^\d{10}$/.test(phone)) {
       setError("Enter a valid 10-digit phone number");
       return;
     }
@@ -70,57 +89,101 @@ function WorkerManagement() {
       return;
     }
 
-    const emailExists =
-      users.some(
-        user => user.email?.toLowerCase() === email
-      ) ||
-      email === "worker@cleantrack.demo" ||
-      email === "admin@cleantrack.demo" ||
-      email === "citizen@cleantrack.demo";
+    const emailExists = workers.some(
+      worker => worker.email?.toLowerCase() === email
+    );
 
     if (emailExists) {
       setError("This email is already registered");
       return;
     }
 
-    const newWorker = {
-      id: Date.now(),
-      name: form.name.trim(),
-      email,
-      phone: form.phone.trim(),
-      password: form.password,
-      role: "WORKER"
-    };
+    try {
+      setAdding(true);
 
-    setUsers([...users, newWorker]);
+      await api.post("/admin/workers", {
+        name: form.name.trim(),
+        email,
+        phone,
+        password: form.password
+      });
 
-    setForm({
-      name: "",
-      email: "",
-      phone: "",
-      password: ""
-    });
+      // Fetch updated worker list
+      const response = await api.get("/admin/workers");
+      setWorkers(response.data);
 
-    setError("");
+      setForm({
+        name: "",
+        email: "",
+        phone: "",
+        password: ""
+      });
 
-    alert("Worker added successfully!");
+      alert("Worker added successfully!");
+
+    } catch (err) {
+      console.error("Add worker error:", err);
+
+      setError(
+        err.response?.data?.message ||
+        "Unable to add worker. Please try again."
+      );
+    } finally {
+      setAdding(false);
+    }
+  };
+
+  const deleteWorker = async (worker) => {
+    if (!window.confirm(`Delete worker ${worker.name}?`)) {
+      return;
+    }
+
+    setDeleteError("");
+    setDeletingWorkerId(worker.id);
+
+    try {
+      await api.delete(`/admin/workers/${worker.id}`);
+      setWorkers(currentWorkers =>
+        currentWorkers.filter(currentWorker => currentWorker.id !== worker.id)
+      );
+    } catch (err) {
+      console.error("Delete worker error:", err);
+      setDeleteError(
+        err.response?.data?.message ||
+        "Unable to delete worker. Please try again."
+      );
+    } finally {
+      setDeletingWorkerId(null);
+    }
   };
 
   return (
-    <div className="container py-4">
+    <EcoPageLayout>
+      <div className="container py-4">
 
       <div className="d-flex justify-content-between mb-4 flex-wrap gap-2">
-        <h3>Worker Management</h3>
+        <div>
+          <span className="eco-page-kicker">THE PEOPLE BEHIND THE PROGRESS</span>
+          <h3 className="mb-1">Field team</h3>
+          <p className="text-muted mb-0">Build a crew ready to care for your community.</p>
+        </div>
 
         <Link to="/admin" className="btn btn-outline-success">
           Dashboard
         </Link>
       </div>
 
+      {/* Add Worker Form */}
       <div className="card shadow-sm border-0 mb-4">
         <div className="card-body">
 
-          <h5 className="mb-3">Add New Worker</h5>
+          <div className="eco-subsection-heading">
+            <span className="eco-mini-icon"><Users size={18} /></span>
+            <div>
+              <h5 className="mb-1">Add a team member</h5>
+              <p className="text-muted mb-0">Create a secure account for a field worker.</p>
+            </div>
+          </div>
 
           <form onSubmit={addWorker}>
 
@@ -195,8 +258,9 @@ function WorkerManagement() {
             <button
               type="submit"
               className="btn btn-success mt-3"
+              disabled={adding}
             >
-              Add Worker
+              {adding ? "Adding Worker..." : "Add Worker"}
             </button>
 
           </form>
@@ -204,54 +268,88 @@ function WorkerManagement() {
         </div>
       </div>
 
+      {/* Registered Workers */}
       <div className="card shadow-sm border-0">
         <div className="card-body">
 
-          <h5 className="mb-3">
-            Registered Workers ({workers.length})
-          </h5>
-
-          <div className="table-responsive">
-
-            <table className="table table-hover">
-
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Email</th>
-                  <th>Phone</th>
-                  <th>Role</th>
-                </tr>
-              </thead>
-
-              <tbody>
-
-                {workers.map(worker => (
-
-                  <tr key={worker.id}>
-                    <td>{worker.name}</td>
-                    <td>{worker.email}</td>
-                    <td>{worker.phone || "-"}</td>
-
-                    <td>
-                      <span className="badge bg-success">
-                        {worker.role}
-                      </span>
-                    </td>
-                  </tr>
-
-                ))}
-
-              </tbody>
-
-            </table>
-
+          <div className="eco-subsection-heading">
+            <span className="eco-mini-icon"><Users size={18} /></span>
+            <div>
+              <h5 className="mb-1">Registered team</h5>
+              <p className="text-muted mb-0">{workers.length} field {workers.length === 1 ? "worker" : "workers"} ready to help</p>
+            </div>
           </div>
+
+          {loading ? (
+            <p>Loading workers...</p>
+          ) : workers.length === 0 ? (
+            <div className="alert alert-info">
+              No workers registered yet.
+            </div>
+          ) : (
+
+            <div className="table-responsive">
+              {deleteError && (
+                <div className="alert alert-danger" role="alert">
+                  {deleteError}
+                </div>
+              )}
+
+              <table className="table table-hover">
+
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Role</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+
+                  {workers.map(worker => (
+
+                    <tr key={worker.id}>
+                      <td>{worker.name}</td>
+                      <td>{worker.email}</td>
+                      <td>{worker.phone || "-"}</td>
+
+                      <td>
+                        <span className="badge bg-success">
+                          {worker.role}
+                        </span>
+                      </td>
+                      <td>
+                        <button
+                          type="button"
+                          className="btn btn-outline-danger btn-sm"
+                          onClick={() => deleteWorker(worker)}
+                          disabled={deletingWorkerId !== null}
+                          aria-label={`Delete ${worker.name}`}
+                        >
+                          <Trash2 size={16} aria-hidden="true" />
+                          {deletingWorkerId === worker.id ? "Deleting..." : "Delete"}
+                        </button>
+                      </td>
+                    </tr>
+
+                  ))}
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          )}
 
         </div>
       </div>
 
-    </div>
+      </div>
+    </EcoPageLayout>
   );
 }
 

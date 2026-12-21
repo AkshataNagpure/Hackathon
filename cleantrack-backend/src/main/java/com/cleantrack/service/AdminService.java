@@ -15,11 +15,21 @@ public class AdminService {
 
     private final UserRepository users;
     private final ComplaintRepository complaints;
+    private final AssignmentRepository assignments;
+    private final ComplaintStatusHistoryRepository history;
+    private final NotificationRepository notifications;
     private final PasswordEncoder encoder;
 
-    public AdminService(UserRepository users, ComplaintRepository complaints, PasswordEncoder encoder) {
+    public AdminService(UserRepository users, ComplaintRepository complaints,
+                        AssignmentRepository assignments,
+                        ComplaintStatusHistoryRepository history,
+                        NotificationRepository notifications,
+                        PasswordEncoder encoder) {
         this.users = users;
         this.complaints = complaints;
+        this.assignments = assignments;
+        this.history = history;
+        this.notifications = notifications;
         this.encoder = encoder;
     }
 
@@ -36,6 +46,36 @@ public class AdminService {
         User w = users.save(new User(req.name().trim(), email, req.phone().trim(),
                 encoder.encode(req.password()), Role.WORKER));
         return UserResponse.from(w);
+    }
+
+    public void deleteWorker(Long workerId, User admin) {
+        User worker = users.findById(workerId)
+                .filter(user -> user.getRole() == Role.WORKER)
+                .orElseThrow(() -> ApiException.notFound("Worker not found"));
+
+        List<Complaint> assignedComplaints = complaints.findByWorkerOrderByIdAsc(worker);
+        for (Complaint complaint : assignedComplaints) {
+            ComplaintStatus status = complaint.getStatus();
+            if (status == ComplaintStatus.ASSIGNED || status == ComplaintStatus.IN_PROGRESS) {
+                history.save(new ComplaintStatusHistory(
+                        complaint, status, ComplaintStatus.PENDING, admin));
+                complaint.setStatus(ComplaintStatus.PENDING);
+                if (status == ComplaintStatus.IN_PROGRESS) {
+                    complaint.setProofImage(null);
+                }
+            }
+            complaint.setWorker(null);
+        }
+        complaints.saveAll(assignedComplaints);
+
+        assignments.deleteAll(assignments.findByWorker(worker));
+
+        List<ComplaintStatusHistory> workerHistory = history.findByUpdatedBy(worker);
+        workerHistory.forEach(entry -> entry.setUpdatedBy(null));
+        history.saveAll(workerHistory);
+
+        notifications.deleteAll(notifications.findByRecipientOrderByCreatedAtDesc(worker));
+        users.delete(worker);
     }
 
     @Transactional(readOnly = true)

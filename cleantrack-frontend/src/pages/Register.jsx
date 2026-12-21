@@ -1,10 +1,12 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Leaf } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
+import AuthLayout from "../components/AuthLayout";
 
 function Register() {
   const navigate = useNavigate();
+  const { register } = useAuth();
 
   const [form, setForm] = useState({
     name: "",
@@ -15,6 +17,7 @@ function Register() {
   });
 
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setForm({
@@ -23,127 +26,148 @@ function Register() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
 
-    if (Object.values(form).some(value => !value.trim())) {
-      setError("Please fill all fields");
-      return;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      setError("Enter a valid email");
+    if (form.password !== form.confirmPassword) {
+      setError("Passwords do not match.");
       return;
     }
 
     if (!/^\d{10}$/.test(form.phone)) {
-      setError("Enter a valid 10-digit phone number");
+      setError("Enter a valid 10-digit phone number.");
       return;
     }
 
-    if (form.password.length < 6) {
-      setError("Password must contain at least 6 characters");
-      return;
+    try {
+      setLoading(true);
+
+      await register({
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        password: form.password
+      });
+
+      navigate("/citizen");
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+        "Registration failed. Please try again."
+      );
+    } finally {
+      setLoading(false);
     }
-
-    if (form.password !== form.confirmPassword) {
-      setError("Passwords do not match");
-      return;
-    }
-
-    const users = JSON.parse(
-      localStorage.getItem("cleantrack_users") || "[]"
-    );
-
-    const exists = users.some(
-      user => user.email === form.email
-    );
-
-    if (exists) {
-      setError("Email is already registered");
-      return;
-    }
-
-    const newUser = {
-      id: Date.now(),
-      name: form.name,
-      email: form.email,
-      phone: form.phone,
-      password: form.password,
-      role: "CITIZEN"
-    };
-
-    users.push(newUser);
-
-    localStorage.setItem(
-      "cleantrack_users",
-      JSON.stringify(users)
-    );
-
-    alert("Registration successful!");
-
-    navigate("/login");
   };
 
   return (
-    <div className="auth-page">
-      <div className="auth-card">
+    <AuthLayout
+      eyebrow="GROW WITH YOUR COMMUNITY"
+      title="Create an account."
+      subtitle="Join your neighbors in making your city a cleaner place to call home."
+      switchText="Already a member?"
+      switchLabel="Log in"
+      switchTo="/login"
+    >
+      {error && (
+        <div className="alert alert-danger" role="alert">
+          {error}
+        </div>
+      )}
 
-        <div className="auth-logo">
-          <Leaf size={35} />
-          <h2>CleanTrack</h2>
+      <form onSubmit={handleSubmit}>
+        <div className="mb-3">
+          <label className="form-label" htmlFor="register-name">Full name</label>
+          <input
+            id="register-name"
+            type="text"
+            name="name"
+            className="form-control"
+            value={form.name}
+            onChange={handleChange}
+            placeholder="Enter your full name"
+            autoComplete="name"
+            required
+          />
         </div>
 
-        <h3>Create Account</h3>
+        <div className="mb-3">
+          <label className="form-label" htmlFor="register-email">Email</label>
+          <input
+            id="register-email"
+            type="email"
+            name="email"
+            className="form-control"
+            value={form.email}
+            onChange={handleChange}
+            placeholder="Enter your email"
+            autoComplete="email"
+            required
+          />
+        </div>
 
-        <p className="auth-subtitle">
-          Join us to keep your city clean.
-        </p>
+        <div className="mb-3">
+          <label className="form-label" htmlFor="register-phone">Phone number</label>
+          <input
+            id="register-phone"
+            type="tel"
+            name="phone"
+            className="form-control"
+            value={form.phone}
+            onChange={handleChange}
+            placeholder="Enter 10-digit phone number"
+            maxLength="10"
+            autoComplete="tel"
+            required
+          />
+        </div>
 
-        <form onSubmit={handleSubmit}>
+        <div className="mb-3">
+          <label className="form-label" htmlFor="register-password">Password</label>
+          <input
+            id="register-password"
+            type="password"
+            name="password"
+            className="form-control"
+            value={form.password}
+            onChange={handleChange}
+            minLength="6"
+            placeholder="Create password"
+            autoComplete="new-password"
+            required
+          />
+        </div>
 
-          {[
-            { name: "name", label: "Full Name", type: "text" },
-            { name: "email", label: "Email Address", type: "email" },
-            { name: "phone", label: "Phone Number", type: "tel" },
-            { name: "password", label: "Password", type: "password" },
-            { name: "confirmPassword", label: "Confirm Password", type: "password" }
-          ].map(field => (
-            <div className="mb-3" key={field.name}>
-              <label className="form-label">
-                {field.label}
-              </label>
+        <div className="mb-3">
+          <label className="form-label" htmlFor="register-confirm-password">Confirm password</label>
+          <input
+            id="register-confirm-password"
+            type="password"
+            name="confirmPassword"
+            className="form-control"
+            value={form.confirmPassword}
+            onChange={handleChange}
+            placeholder="Confirm password"
+            autoComplete="new-password"
+            required
+          />
+        </div>
 
-              <input
-                className="form-control"
-                type={field.type}
-                name={field.name}
-                placeholder={`Enter ${field.label.toLowerCase()}`}
-                value={form[field.name]}
-                onChange={handleChange}
-              />
-            </div>
-          ))}
+        <button
+          type="submit"
+          className="btn btn-success w-100"
+          disabled={loading}
+        >
+          {loading ? "Creating Account..." : "Create account"}
+        </button>
+      </form>
 
-          {error && (
-            <div className="alert alert-danger">
-              {error}
-            </div>
-          )}
-
-          <button className="btn auth-btn w-100">
-            Register
-          </button>
-
-        </form>
-
-        <p className="auth-footer">
-          Already have an account?{" "}
-          <Link to="/login">Login here</Link>
-        </p>
-
-      </div>
-    </div>
+      <p className="text-center mt-3 mb-0">
+        Already have an account?{" "}
+        <Link to="/login">Login</Link>
+      </p>
+    </AuthLayout>
   );
 }
 

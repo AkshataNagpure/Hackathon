@@ -13,6 +13,7 @@ import AdminReports from "./pages/AdminReports";
 import WorkerManagement from "./pages/WorkerManagement";
 
 import WorkerTasks from "./pages/WorkerTasks";
+import Home from "./pages/Home";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -21,6 +22,7 @@ function App() {
     <Routes>
 
       {/* Public Pages */}
+      <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
@@ -49,10 +51,7 @@ function App() {
         <Route path="/worker" element={<WorkerTasks />} />
       </Route>
 
-      {/* Default Routes */}
-      <Route path="/" element={<Navigate to="/login" replace />} />
-
-      <Route path="*" element={<h2>404 Page Not Found</h2>} />
+      <Route path="*" element={<Navigate to="/" replace />} />
 
     </Routes>
   );
